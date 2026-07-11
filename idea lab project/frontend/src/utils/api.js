@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://idea-lab-backend-wp0s.onrender.com',
+  baseURL: 'https://idea-lab-backend-wp0s.onrender.com', 
   headers: { 'Content-Type': 'application/json' }
 });
 
