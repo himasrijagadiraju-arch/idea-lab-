@@ -7,9 +7,9 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+// Middlewa
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://idea-lab-tan.vercel.app'],
   credentials: true
 }));
 app.use(express.json());

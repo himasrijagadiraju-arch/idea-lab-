@@ -1,10 +1,9 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://idea-lab-backend-wp0s.onrender.com', 
+  baseURL: 'https://idea-lab-backend-wp0s.onrender.com/api', // <-- /api add chesav ante, prathi request ki adi automatically kalustundi
   headers: { 'Content-Type': 'application/json' }
 });
-
 // Attach JWT token to every request
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('iotlab_token');
