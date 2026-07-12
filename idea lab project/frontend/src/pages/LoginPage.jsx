@@ -20,12 +20,14 @@ const LoginPage = () => {
     setLoading(true);
     try {
       const user = await login(email, password);
-      // Success toast
       toast.success(`Welcome back, ${user.name}!`);
       
-      // We rely on the App.jsx Navigate component to handle redirection 
-      // automatically when the 'user' state in AuthContext updates.
-      // This prevents the "race condition" between handleLogin and AppRoutes.
+      // Axios interceptor లో కొత్త టోకెన్ పక్కాగా అప్లై అయ్యి మెటీరియల్స్ కనిపించడానికి 
+      // ఇక్కడ విండోను ఫోర్స్ నావిగేట్ చేస్తున్నాం
+      setTimeout(() => {
+        window.location.href = '/materials';
+      }, 1000);
+      
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed. Check your credentials.');
     } finally {
