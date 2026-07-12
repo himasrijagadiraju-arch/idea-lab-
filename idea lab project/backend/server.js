@@ -7,10 +7,20 @@ dotenv.config();
 
 const app = express();
 
-// Middlewa
+// Middleware - Updated CORS to allow dynamic vercel previews and local testing
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://idea-lab-tan.vercel.app'],
-  credentials: true
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    if (
+      origin.startsWith('http://localhost:') || 
+      origin.endsWith('.vercel.app')
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }));
 app.use(express.json());
 
